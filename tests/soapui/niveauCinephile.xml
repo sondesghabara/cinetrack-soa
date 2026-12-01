@@ -1,0 +1,8 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soa="http://soa.cinetrack.iset.tn/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <soa:niveauCinephile>
+         <idUtilisateur>1</idUtilisateur>
+      </soa:niveauCinephile>
+   </soapenv:Body>
+</soapenv:Envelope>

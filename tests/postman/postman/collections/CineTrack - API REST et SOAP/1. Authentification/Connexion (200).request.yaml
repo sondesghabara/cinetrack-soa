@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "{{email}}",
+      "password": "{{password}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Statut 200', () => pm.response.to.have.status(200));
+      const j = pm.response.json();
+      pm.test('Jeton présent', () => pm.expect(j.token).to.be.a('string'));
+      pm.collectionVariables.set('token', j.token);
+      pm.collectionVariables.set('userId', j.userId);
+    language: text/javascript
+order: 2000

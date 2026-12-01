@@ -1,0 +1,9 @@
+target/
+data/
+*.mv.db
+*.trace.db
+build/
+.dart_tool/
+.idea/
+.vscode/
+*.iml

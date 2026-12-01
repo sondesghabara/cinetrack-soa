@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/films"
+method: GET
+headers:
+  Content-Type: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Statut 200', () => pm.response.to.have.status(200));
+      pm.test('Tableau JSON', () => pm.expect(pm.response.json()).to.be.an('array'));
+      const l = pm.response.json(); if (l.length > 0) { pm.collectionVariables.set('filmId', l[0].id); }
+    language: text/javascript
+order: 4000

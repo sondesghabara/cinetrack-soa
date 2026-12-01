@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "{{email}}",
+      "password": "{{password}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Statut 201 ou 409 (déjà inscrit)', () => pm.expect([201, 409]).to.include(pm.response.code));
+      if (pm.response.code === 201) { const j = pm.response.json(); pm.collectionVariables.set('token', j.token); pm.collectionVariables.set('userId', j.userId); }
+    language: text/javascript
+order: 1000

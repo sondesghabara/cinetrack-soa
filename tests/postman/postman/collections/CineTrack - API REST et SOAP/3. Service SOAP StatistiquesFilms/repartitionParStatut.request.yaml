@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{soapUrl}}"
+method: POST
+headers:
+  Content-Type: text/xml; charset=utf-8
+  SOAPAction: '""'
+body:
+  type: text
+  content: |-
+    <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soa="http://soa.cinetrack.iset.tn/">
+      <soapenv:Header/>
+      <soapenv:Body>
+        <soa:repartitionParStatut>
+          <idUtilisateur>{{userId}}</idUtilisateur>
+        </soa:repartitionParStatut>
+      </soapenv:Body>
+    </soapenv:Envelope>
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Statut 200', () => pm.response.to.have.status(200));
+      pm.test('Pas de SOAP Fault', () => pm.expect(pm.response.text()).to.not.include('Fault'));
+    language: text/javascript
+order: 2000

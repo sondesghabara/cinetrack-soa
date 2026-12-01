@@ -1,0 +1,16 @@
+$kind: collection
+description: Tests Postman du volet SOA. Lancer d'abord films-api (8080) puis soap-statistiques (8081).
+variables:
+  baseUrl: http://localhost:8080
+  soapUrl: http://localhost:8081/ws/statistiques
+  email: test@cinetrack.tn
+  password: secret123
+  token: ""
+  userId: ""
+  filmId: ""
+auth:
+  - id: ff8448ef-d5c0-4393-baf7-4fefaca67d43
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

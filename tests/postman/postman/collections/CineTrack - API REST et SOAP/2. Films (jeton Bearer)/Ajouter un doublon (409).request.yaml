@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/api/films"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "tmdbId": 27205,
+      "type": "movie",
+      "titre": "Inception",
+      "synopsis": "Un voleur qui s'infiltre dans les rêves...",
+      "posterPath": null,
+      "backdropPath": null,
+      "noteTmdb": 8.4,
+      "annee": "2010",
+      "statut": "avoir",
+      "note": 0,
+      "avis": ""
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Statut 409', () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 3000

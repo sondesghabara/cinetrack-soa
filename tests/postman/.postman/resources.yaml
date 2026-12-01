@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: dd35f788-a1b7-490e-886e-70eda22a6dc5
+
+cloudResources:
+  collections:
+    ../postman/collections/CineTrack - API REST et SOAP: 77cf0a5d-1e12-4700-8203-d8430ff734c2
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/
